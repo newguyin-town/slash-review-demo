@@ -2,6 +2,7 @@
 import os
 import json
 from shop.config import FREE_SHIPPING_THRESHOLD
+from shop.coupons import redeem
 
 
 def CartTotal(items):
@@ -33,3 +34,10 @@ def format_receipt(items):
     except:
         print("receipt failed")
         return ""
+
+
+def checkout_total(items, customer_id, coupon_code=None, today=None):
+    """Final amount to charge: items, minus any coupon, plus shipping."""
+    subtotal = CartTotal(items)
+    discounted = redeem(coupon_code, customer_id, subtotal, today)
+    return round(discounted + shipping_cost(discounted), 2)
