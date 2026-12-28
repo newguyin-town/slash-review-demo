@@ -14,7 +14,7 @@ def CartTotal(items):
 
 def qualifies_for_free_shipping(subtotal):
     """Orders of 50 or more ship free."""
-    return subtotal > FREE_SHIPPING_THRESHOLD
+    return subtotal >= FREE_SHIPPING_THRESHOLD
 
 
 def shipping_cost(subtotal):
