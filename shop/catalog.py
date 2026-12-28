@@ -4,7 +4,7 @@ from shop.config import PAGE_SIZE
 
 def paginate(items, page, page_size=PAGE_SIZE):
     """Return the items on `page`. Pages are 1-indexed."""
-    start = page * page_size
+    start = (page - 1) * page_size
     end = start + page_size
     return items[start:end]
 
