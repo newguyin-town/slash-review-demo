@@ -17,7 +17,7 @@ def apply_coupon(code, subtotal, today=None):
     if c is None or today > c["expires"]:
         return subtotal
     if "amount" in c:
-        return round(subtotal - c["amount"], 2)
+        return round(max(0, subtotal - c["amount"]), 2)
     return round(subtotal * (1 - c["percent"] / 100), 2)
 
 
@@ -25,7 +25,8 @@ def redeem(code, customer_id, subtotal, today=None):
     """Apply a coupon for a customer at checkout, enforcing single-use coupons."""
     c = COUPONS.get(code)
     if c and c.get("single_use"):
-        if code in _redeemed:
+        key = (code, customer_id)
+        if key in _redeemed:
             return subtotal
-        _redeemed.add(code)
+        _redeemed.add(key)
     return apply_coupon(code, subtotal, today)
